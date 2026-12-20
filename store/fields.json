@@ -1,7 +1,7 @@
 [
   [
     "Single purpose",
-    "Help users save, find and reuse selected text in a local clipboard library, including pinned clips, formatting and reusable templates."
+    "Help users save, find and reuse selected text in a local clipboard library, including pinned clips, combining selections, formatting and reusable templates."
   ],
   [
     "contextMenus",
@@ -29,6 +29,6 @@
   ],
   [
     "Reviewer instructions",
-    "No login or subscription is required. Open the toolbar popup and select New clip. Save a short note, pin it and open the library. Save a template containing Hi {{name}}, fill it and paste the result into a text editor. On an ordinary HTTPS page, select a sentence and use the right-click save command. Automatic capture starts off. To test it, open Settings on that page, enable the displayed site, grant access and reload the page. Copy selected text twice, check for one entry, disable the site and confirm new selections are no longer saved. Use synthetic text only."
+    "No login or subscription is required. Open the toolbar popup and select New clip. Save a short note, pin it and open the library. Save another clip, click Combine, choose both clips and check the preview. Save a template containing Hi {{name}}, fill it and paste the result into a text editor. On an ordinary HTTPS page, select a sentence and use the right-click save command. Automatic capture starts off. To test it, open Settings on that page, enable the displayed site, grant access and reload the page. Copy selected text twice, check for one entry, disable the site and confirm new selections are no longer saved. Use synthetic text only."
   ]
 ]

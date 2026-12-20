@@ -12,3 +12,4 @@ Use a fresh development profile and disposable, non-sensitive text. Complete the
 8. Check the extension's network activity with Chrome DevTools. No external requests should originate from Copyflow.
 9. Export an encrypted backup from the library. In a separate fresh profile try a wrong passphrase, then review and cancel. Confirm the library stays empty. Restore, verify the pins and templates, and repeat to check duplicate counts. No capture approvals should transfer.
 10. Open the same clip in two windows, edit in both and save the first. Saving the second must preserve the newer version and leave the unsaved draft visible.
+11. Save two ordinary clips. Choose Combine in the popup, select both and review them. Reverse their order, choose Tab and paste the result into a spreadsheet. Verify the values occupy adjacent columns. Save the result as a new clip and confirm the originals remain.

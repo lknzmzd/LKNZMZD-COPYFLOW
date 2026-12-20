@@ -58,7 +58,7 @@ if (process.argv.includes('--listing')) {
   for (const [name, w, h] of [
     ['promo-440x280', 440, 280],
     ['marquee-1400x560', 1400, 560],
-    ...['01-library', '02-pinned', '03-search-format', '04-template'].map((n) => [
+    ...['01-library', '02-pinned', '03-search-format', '04-template', '05-combine'].map((n) => [
       'screenshots/' + n,
       1280,
       800,

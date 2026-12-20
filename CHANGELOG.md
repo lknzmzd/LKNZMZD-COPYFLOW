@@ -1,3 +1,12 @@
+# Copyflow 0.4.0
+
+December 20, 2026 · Chrome release candidate
+
+- Select clips across searches and pinned results. Reorder them and choose how to separate them.
+- Preview formatting for each clip, then copy the combined result or edit and save it as a clip or template. Press M in the library to begin.
+- Preserve existing clips at the history limit and flag source changes from other windows.
+- Add popup and library tests, extend the native Chromium check and include a fifth store screenshot. Existing library and backup formats and Chrome permissions stay unchanged.
+
 # Copyflow 0.3.0
 
 December 20, 2026 · Chrome release candidate

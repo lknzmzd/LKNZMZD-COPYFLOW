@@ -7,6 +7,7 @@ Save text your way
 
 Find and reuse a clip
 • Search by title, words or source hostname. Filter text, links, code, email addresses and colors.
+• Combine several clips into one message. Choose their order, add line breaks or a custom separator, then copy the result or save it for later.
 • Pin favorites and keep repeated copies together in one entry.
 • Clean whitespace, change case, format JSON or remove common tracking parameters from a URL. Formatting applies when copying from Copyflow. The original stays in your library.
 • Add fields such as {{name}} and {{date}} to a template and fill them when you copy.

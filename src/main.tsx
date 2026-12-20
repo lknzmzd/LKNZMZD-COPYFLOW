@@ -14,6 +14,7 @@ import {
   Check,
   ArrowUpRight,
   LayoutGrid,
+  ListChecks,
   List,
   Maximize2,
   TriangleAlert,
@@ -57,8 +58,10 @@ import {
   typeIcons,
 } from './components'
 import { Editor, FillForm, Shortcuts, Settings, message, type Mutate } from './forms'
+import { CombineDialog } from './CombineDialog'
 import { samples } from './sample'
 import './style.css'
+import './combine.css'
 
 const params = new URLSearchParams(location.search)
 const popup = params.has('popup')
@@ -79,7 +82,7 @@ const top = ['all', 'pinned', 'templates'] as const
 type Modal =
   | { type: 'editor'; clip?: Clip; template?: boolean }
   | { type: 'remove' | 'fill'; clip: Clip }
-  | { type: 'shortcuts' | 'settings' }
+  | { type: 'shortcuts' | 'settings' | 'combine' }
   | { type: 'manual'; value: string }
 
 async function writeText(text: string) {
@@ -295,17 +298,20 @@ function App() {
       setModal({ type: 'fill', clip: c })
       return
     }
-    const text = value ?? format(c.text, modeFor(c))
+    await copyText([c], value ?? format(c.text, modeFor(c)))
+  }
+  async function copyText(sources: Clip[], text: string) {
     if (!(await writeText(text))) {
       setModal({ type: 'manual', value: text })
       return
     }
     setModal(null)
-    notify('Copied to clipboard', c.id)
+    if (sources.length === 1) notify('Copied to clipboard', sources[0].id)
+    else notify('Copied ' + sources.length + ' clips together')
     try {
       await change((s) => {
-        const target = s.clips.find((i) => i.id === c.id)
-        if (target) target.copies++
+        const copiedText = new Map(sources.map((clip) => [clip.id, clip.text]))
+        for (const clip of s.clips) if (copiedText.get(clip.id) === clip.text) clip.copies++
       })
     } catch {
       notify('Copied, but the count could not be saved.')
@@ -355,6 +361,7 @@ function App() {
       }
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key.toLowerCase() === 'n') newClip()
+      if (e.key.toLowerCase() === 'm' && counts.all >= 2) setModal({ type: 'combine' })
       if (e.key.toLowerCase() === 'e') edit()
       if (e.key.toLowerCase() === 'p' && item) pin(item)
       if (e.key === '?') setModal({ type: 'shortcuts' })
@@ -413,6 +420,17 @@ function App() {
       ? chrome.tabs.create({ url: chrome.runtime.getURL('index.html') })
       : location.assign(location.pathname)
   const noClips = state.clips.length === 0
+  const combineButton = counts.all >= 2 && (
+    <button
+      className="combineLauncher"
+      aria-label="Combine clips"
+      title="Combine clips (M)"
+      onClick={() => setModal({ type: 'combine' })}
+    >
+      <ListChecks />
+      <span>Combine</span>
+    </button>
+  )
   if (failed)
     return (
       <div className="blank">
@@ -522,6 +540,7 @@ function App() {
       <main>
         <div className="listHead">
           <h1>{labels[view]}</h1>
+          {!popup && combineButton}
           <Sort
             value={order}
             choose={(o) => {
@@ -641,6 +660,7 @@ function App() {
               <Cog />
               Settings
             </button>
+            {combineButton}
             <button onClick={expand}>
               Open library
               <ArrowUpRight />
@@ -689,6 +709,9 @@ function App() {
       )}
       {modal?.type === 'settings' && (
         <Settings state={state} change={change} close={close} notify={notify} />
+      )}
+      {modal?.type === 'combine' && (
+        <CombineDialog state={state} change={change} close={close} copy={copyText} select={afterSave} />
       )}
       {modal?.type === 'shortcuts' && <Shortcuts close={close} />}
       {modal?.type === 'fill' && (

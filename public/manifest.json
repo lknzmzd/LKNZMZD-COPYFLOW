@@ -2,9 +2,9 @@
   "manifest_version": 3,
   "name": "LKNZMZD Copyflow",
   "short_name": "Copyflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "minimum_chrome_version": "120",
-  "description": "Save selected text in a local clipboard history. Search, pin, format and reuse clips as fill-in templates.",
+  "description": "Save selected text in a local clipboard history. Search, pin, combine and format clips or reuse them as templates.",
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",

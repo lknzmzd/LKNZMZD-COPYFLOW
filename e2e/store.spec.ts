@@ -72,5 +72,19 @@ test('listing images show the packaged workspace, pins, formatting and templates
   await f.getByLabel('day').fill('Friday')
   await expect(f.locator('.fillpreview')).toContainText('by Friday?')
   await shot('04-template')
+  await page.keyboard.press('Escape')
+  Object.assign(state.clips[1], {
+    title: 'Review request',
+    text: 'Can you send your notes by Thursday afternoon?',
+  })
+  Object.assign(state.clips[2], { title: 'Signature', text: 'Best,\nAlex from Product Design' })
+  await seedLegacy(page, state)
+  await page.getByRole('button', { name: 'Combine clips' }).click()
+  for (const name of ['Meeting follow-up', 'Review request', 'Signature']) {
+    await page.getByRole('button', { name: 'Select ' + name, exact: true }).click()
+  }
+  await page.getByLabel('Separator', { exact: true }).selectOption('paragraph')
+  await expect(page.locator('dialog .content')).toContainText('Alex from Product Design')
+  await shot('05-combine')
   expect(requests).toEqual([])
 })

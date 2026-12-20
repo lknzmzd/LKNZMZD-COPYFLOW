@@ -1,6 +1,6 @@
 {
   "name": "lknzmzd-copyflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:chrome": "playwright test extension",
-    "test:headless": "playwright test preview capture data packaged conflicts backup",
+    "test:headless": "playwright test preview capture data packaged conflicts backup combine",
     "store:assets": "node scripts/tiles.mjs && playwright test store.spec && node scripts/validate.mjs --listing && node scripts/guide.mjs"
   },
   "dependencies": {

@@ -34,18 +34,20 @@ export const message = (e: unknown) =>
   e instanceof Error ? e.message : 'Something went wrong. Please try again.'
 export function Editor({
   clip,
+  initialText,
   makeTemplate = false,
   close,
   change,
   select,
 }: Close & {
   clip?: Clip
+  initialText?: string
   makeTemplate?: boolean
   change: Mutate
   select: (clip: Clip, msg: string) => void
 }) {
   const [title, setTitle] = useState(clip?.title ?? '')
-  const [text, setText] = useState(clip?.text ?? '')
+  const [text, setText] = useState(clip?.text ?? initialText ?? '')
   const [pin, setPin] = useState(makeTemplate ? false : (clip?.pinned ?? false))
   const [template, setTemplate] = useState(makeTemplate || !!clip?.template)
   const [error, setError] = useState('')
@@ -435,6 +437,7 @@ export function Shortcuts({ close }: Close) {
     ['Move between clips', '↑ ↓'],
     ['Copy selected clip', 'Enter'],
     ['New clip', 'N'],
+    ['Combine clips', 'M'],
     ['Pin or unpin', 'P'],
     ['Edit selected clip', 'E'],
     ['Save changes', 'Ctrl / ⌘ Enter'],

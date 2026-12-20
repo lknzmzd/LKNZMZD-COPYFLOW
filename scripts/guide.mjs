@@ -26,6 +26,7 @@ const screens = [
   ['screenshots/02-pinned', '02 · Pinned clips in grid view'],
   ['screenshots/03-search-format', '03 · Search and format JSON'],
   ['screenshots/04-template', '04 · Fill a reusable template'],
+  ['screenshots/05-combine', '05 · Combine several clips into one message'],
 ]
 const promos = [
   ['promo-440x280', 'Small tile · 440 × 280'],

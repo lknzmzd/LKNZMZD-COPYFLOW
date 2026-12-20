@@ -23,13 +23,14 @@ ul{padding-left:22px}li{margin:9px 0}
 <header>
 <strong>LKNZMZD · Copyflow</strong>
 <h1>Privacy and permissions</h1>
-<small>Version 0.3.0 · Updated December 20, 2026</small>
+<small>Version 0.4.0 · Updated December 20, 2026</small>
 </header>
 <p class="note">Copyflow stores your clips in the Chrome profile you use. The extension sends no clips, browsing data or analytics to LKNZMZD or third parties. You can use it without an account.</p>
 <h2>What Copyflow saves</h2>
 <p>When you create, paste or save a selection, Copyflow keeps its text, optional title, source hostname or entry method, timestamps, copy count, pin status and template status. It also keeps your default copy format and history limit. Chrome manages site approvals and script registrations.</p>
 <p>The text itself can include personal information, correspondence, website content or a complete link. Source metadata contains only a hostname. The extension does not save the full page address as metadata. When you open capture settings from the toolbar, Copyflow briefly reads the active tab address to suggest a site.</p>
 <p>When you use a template, field entries are used to fill the text you copy. They are not written to the library unless you separately save that result. Copying sends text to your system clipboard, where your operating system or other clipboard tools may retain or sync it.</p>
+<p>Combining clips uses your selection, order and separator in the open window. Copyflow discards those choices when you close the dialog. Copying the result increments the copy count for each selected clip. The result is added to your library only if you choose to save it.</p>
 <h2>What triggers capture</h2>
 <p>Automatic capture starts off. If you enable it and grant access to a site, Copyflow listens for copy events on that site’s top-level pages. It saves the selected text, site hostname and time for search and reuse. The permission covers all paths and ports on the approved scheme and hostname. Other subdomains require separate approval.</p>
 <p>Automatic capture skips common editable fields. It cannot recognize all sensitive content displayed on a page. Avoid saving passwords, private keys, payment details or other sensitive material. Copyflow does not poll the system clipboard or read your browsing history database.</p>

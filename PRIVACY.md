@@ -1,12 +1,14 @@
 # Copyflow data handling
 
-Version 0.3.0. See the [complete policy](public/privacy.html) bundled with the extension. Publish the same text at the public policy URL used in the dashboard.
+Version 0.4.0. See the [complete policy](public/privacy.html) bundled with the extension. Publish the same text at the public policy URL used in the dashboard.
 
 ## Stored locally
 
 Copyflow stores clip text, optional titles, template text, pins, timestamps, copy counts, source hostname or entry method, and preferences in IndexedDB for the extension's Chrome profile. Site approvals and script registrations are managed through Chrome. The source metadata omits page paths, parameters and fragments. If a link is itself saved as clip text, it remains complete.
 
 Copyflow sends no clips or usage data to a server. Fonts, icons and scripts are packaged locally. The popup, background worker and library use the same local database. The extension does not request clipboard-read access, read the operating system clipboard in the background or use cloud sync. Pasting and copying are user actions. Text copied out is subject to the operating system's clipboard settings and any other clipboard utilities installed.
+
+The Combine clips tool keeps your selection, ordering and custom separator in the active view. Copying the result updates the source copy counts. Saving the result creates a local clip or template and follows the same duplicate rules as manual entry.
 
 ## Permissions
 
