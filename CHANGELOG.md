@@ -1,0 +1,20 @@
+# Copyflow 0.3.0
+
+December 20, 2026 · Chrome release candidate
+
+- Export clips, pins and templates to a passphrase-protected file. Review the counts before merging into another profile. Existing items and website approvals stay unchanged.
+- Prevent outdated edit, pin, delete and history dialogs from discarding newer changes. Keep an unsaved draft open if an edit conflicts.
+- Find canonically equivalent Unicode spellings. Leave the saved text untouched.
+- Avoid excessive processing of malformed template fields and block filled templates over 500,000 UTF-16 code units.
+- Use stable file ordering and timestamps for the Chrome ZIP. Add browser coverage for cross-profile restore, incorrect passphrases and conflicting updates.
+
+# Copyflow 0.2.0
+
+Release candidate for local testing and Chrome Web Store review.
+
+- Fixed JSON formatting so it retains large integers, repeated keys, escaped strings, numeric spelling and key order. Deep or overly large results return unchanged.
+- Fixed tracker removal so unrelated URL parameters retain their exact encoding and order.
+- Excluded selections that cross editable regions. Recheck permission before sending a selection and again before storing it.
+- Added AES-256-GCM storage with automatic migration of the prior local record. A Web Lock serializes saves from the popup, worker and workspace. If decryption fails, the extension preserves the record and shows an error.
+- Added a local privacy page, clearer capture disclosure and a separate store build without demo entries.
+- Adjusted the 128 px icon padding and improved the color preview. Added package validation, automated store screenshots and a developer handoff kit.

@@ -1,0 +1,34 @@
+[
+  [
+    "Single purpose",
+    "Help users save, find and reuse selected text in a local clipboard library, including pinned clips, formatting and reusable templates."
+  ],
+  [
+    "contextMenus",
+    "Adds “Save selection to Copyflow” when the user right-clicks selected text on an HTTP or HTTPS page. The command saves the selection with the source hostname in the local library."
+  ],
+  [
+    "activeTab",
+    "After the user opens the toolbar popup and enters Settings, read the active tab address to prefill the site for optional capture. Only the scheme and hostname appear in that field. The user must choose Enable to request site access."
+  ],
+  [
+    "scripting",
+    "Register the packaged capture.js listener on top-level pages only after the user enables a site. Unregister it when capture is disabled. The listener handles text selections on copy events and skips common editable controls."
+  ],
+  [
+    "Optional host access · http://*/* and https://*/*",
+    "Users can choose any ordinary HTTP or HTTPS website for automatic capture. The two optional patterns let Copyflow request one scheme and exact hostname at a time. Access covers paths and ports on that host. No site is requested at installation. The manual library and right-click command work independently."
+  ],
+  [
+    "Remote code · No",
+    "All executable code, fonts, icons and UI assets ship in the ZIP. No external code is downloaded or evaluated."
+  ],
+  [
+    "Local data practices",
+    "Selected, entered and pasted text, source hostname or entry method, titles, timestamps, copy counts, pins, templates and preferences are used only for the local clipboard library. Source hostnames support search and attribution. A temporary active tab address suggests a capture site. Chrome manages site approvals. The extension sends no text, site information or analytics to outside services. Users can inspect and delete their clips, clear unpinned history and revoke site access. Optional passphrase-protected backups download to a location controlled by the user. Backup data is processed locally and excludes site approvals."
+  ],
+  [
+    "Reviewer instructions",
+    "No login or subscription is required. Open the toolbar popup and select New clip. Save a short note, pin it and open the library. Save a template containing Hi {{name}}, fill it and paste the result into a text editor. On an ordinary HTTPS page, select a sentence and use the right-click save command. Automatic capture starts off. To test it, open Settings on that page, enable the displayed site, grant access and reload the page. Copy selected text twice, check for one entry, disable the site and confirm new selections are no longer saved. Use synthetic text only."
+  ]
+]

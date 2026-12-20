@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "LKNZMZD Copyflow",
+  "short_name": "Copyflow",
+  "version": "0.3.0",
+  "minimum_chrome_version": "120",
+  "description": "Save selected text in a local clipboard history. Search, pin, format and reuse clips as fill-in templates.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Open Copyflow",
+    "default_popup": "index.html?popup",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "incognito": "not_allowed",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      }
+    },
+    "open-library": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open the full Copyflow library"
+    }
+  },
+  "options_page": "index.html?settings",
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copyflow · Web Store submission guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f5;font:15px/1.6 system-ui,sans-serif;color:#25252a}
+main{width:min(100% - 32px,920px);margin:32px auto 68px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 25px}
+header img{width:64px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,4vw,36px);line-height:1.2;letter-spacing:-.04em}
+small{font-size:12px;color:#686772}header small{font-weight:650;letter-spacing:.11em}
+nav,article{background:white;border:1px solid #e6e5e3;border-radius:16px;margin-bottom:16px;padding:clamp(16px,4vw,32px)}
+nav{display:flex;flex-wrap:wrap;gap:11px 22px;padding:14px 22px}
+nav a{font-size:14px}a{color:#b63610;text-underline-offset:3px}
+h2{font-size:23px;letter-spacing:-.03em}h3{font-size:15px;font-weight:650}
+p{margin-top:12px}strong{font-weight:640}
+.note{padding:18px 22px;background:#fff2e9;border-radius:12px;color:#7e3014;margin:16px 0}
+.file{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:13px}
+label{display:flex;gap:12px;margin:17px 0}input{width:17px;height:17px;margin-top:4px;accent-color:#e5481c;flex-shrink:0}
+section{margin-top:19px;border-top:1px solid #eae9e8;padding-top:16px}
+.heading{display:flex;align-items:center;gap:12px;justify-content:space-between}
+button{color:#ba3912;border:0;background:#fff0e8;border-radius:8px;font:600 13px system-ui;padding:8px 14px;cursor:pointer}
+button:hover{background:#ffdfcd}
+pre{font:14px/1.57 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0 0;background:#f8f8f7;padding:15px;border-radius:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:18px}
+figure{margin:0}figure img{display:block;width:100%;border-radius:8px;border:1px solid #e9e9e7}figcaption{font-size:13px;color:#57575e;margin-top:5px}
+li{margin:7px 0}footer{color:#62626a;font-size:13px;overflow-wrap:anywhere}
+@media print{body{background:white}button,nav{display:none}figure,section{break-inside:avoid}article{border:0;padding:0}}
+</style></head>
+<body><main>
+<header><img alt="" src="icon-128.png"><div><small>LKNZMZD · COPYFLOW {{version}}</small><h1>Chrome Web Store submission</h1></div></header>
+<nav><a href="#before">Before submission</a><a href="#listing">Listing</a><a href="#media">Assets</a><a href="#privacy">Privacy</a><a href="#review">Reviewer notes</a></nav>
+<article id="before">
+<h2>Before submission</h2>
+<p>This guide runs locally. Checkmarks reset on reload. Copy buttons put only the selected field on your clipboard. Nothing on this page submits the extension.</p>
+<div class="note"><strong>Use the separate Chrome ZIP for upload.</strong><br><span class="file">LKNZMZD-Copyflow-{{version}}-Chrome.zip</span><br>Keep the store kit and development source separate from the upload.</div>
+<label><input type="checkbox"><span>Test the extracted Chrome ZIP in a fresh desktop profile. Open <strong>chrome://extensions</strong>, enable Developer mode, select <strong>Load unpacked</strong> and choose the folder containing manifest.json. Use the <a href="VERIFY.md">native checklist</a>. Confirm the toolbar popup, right-click command and permission prompts.</span></label>
+<label><input type="checkbox"><span>Read <a href="privacy.html">privacy.html</a> and host it at a public HTTPS address you control. Check it in a signed-out window. The dashboard needs this URL, even though clips stay local. Keep the in-app and hosted versions consistent.</span></label>
+<label><input type="checkbox"><span>In the <a href="https://chrome.google.com/webstore/devconsole">developer dashboard</a>, confirm your publisher identity, contact email and account status. Choose visibility, countries and pricing. Public release and account certifications require the publisher’s decision.</span></label>
+<label><input type="checkbox"><span>For a first submission, add a new item and upload the Chrome ZIP. For an existing listing, select its package update flow and verify the version is higher than the published one. Complete the fields below and preview the listing before submitting for review.</span></label>
+<p>See <a href="TEST-REPORT.md">test results and limitations</a> and <a href="CHANGELOG.md">release changes</a>.</p>
+</article>
+<article id="listing"><h2>English store listing</h2>
+<p>Suggested category · <strong>Workflow &amp; Planning</strong>. The name and short description come from the manifest.</p>
+{{listing}}
+</article>
+<article id="media"><h2>Graphic assets</h2>
+<p>Use <a href="icon-128.png">icon-128.png</a> as the 128 × 128 store icon. The four full-size screenshots below show the packaged interface with fictional examples. The installed library starts empty.</p>
+<div class="gallery">{{screens}}</div>
+<p>The following promotional tiles are optional.</p><div class="gallery">{{promos}}</div>
+</article>
+<article id="privacy"><h2>Privacy practices</h2>
+<p>Copy each explanation into its matching field if shown. Review the current form against the shipped build before signing any certifications.</p>
+{{fields}}
+<section><h3>Data categories to review</h3>
+<ul>
+<li><strong>Website content</strong> includes text selected on a page and saved clips.</li>
+<li><strong>Web history / browsing activity</strong> includes the source hostname saved with a selection and the temporary active tab address used when suggesting a site.</li>
+<li><strong>User activity</strong> includes copy events on enabled websites and local timestamps and counts. Copyflow has no general click or keystroke logging.</li>
+<li><strong>Personal communications and personally identifiable information</strong> can appear in the text people save, including email addresses and message templates. Check the current dashboard definitions for these and any other sensitive text in scope.</li>
+</ul>
+<p>Explain local processing even though the extension sends no data off the device. The publisher must confirm the limited-use, transfer and creditworthiness statements and provide the hosted privacy URL. Keep the disclosures aligned with actual handling and the public policy.</p></section>
+</article>
+<article id="review"><h2>Notes for the reviewer</h2>{{review}}</article>
+<footer>Official references · <a href="https://developer.chrome.com/docs/webstore/prepare">Package preparation</a> · <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-listing">Listing</a> · <a href="https://developer.chrome.com/docs/webstore/images">Images</a> · <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-privacy">Disclosure fields</a> · <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">User data FAQ</a><p>Chrome ZIP SHA-256<br><span class="file">{{sha}}</span></p></footer>
+</main>
+<script>for(const b of document.querySelectorAll('button'))b.onclick=async()=>{const el=b.closest('section').querySelector('pre');try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r);b.textContent='Press Ctrl or Cmd + C';try{if(document.execCommand('copy')){sel.removeAllRanges();b.textContent='Copied'}}catch{}}setTimeout(()=>b.textContent='Copy',2600)}</script>
+</body></html>

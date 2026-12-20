@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and permissions · LKNZMZD Copyflow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#242426;background:#faf9f7;font:16px/1.65 system-ui,-apple-system,sans-serif}
+main{max-width:780px;padding:48px clamp(20px,5vw,55px) 65px;background:white;margin:auto;border-top:5px solid #f45627}
+header{border-bottom:1px solid #ecebe7;padding-bottom:22px;margin-bottom:27px}
+header strong{font-size:14px;color:#b83816;letter-spacing:.04em}
+h1,h2{line-height:1.22;letter-spacing:-.03em}
+h1{font-size:clamp(31px,5vw,39px);margin:15px 0 10px}
+h2{font-size:21px;margin:31px 0 10px}
+p{margin:10px 0}small{color:#696a70}
+ul{padding-left:22px}li{margin:9px 0}
+.note{background:#fff3ec;border-radius:12px;padding:15px 19px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong>LKNZMZD · Copyflow</strong>
+<h1>Privacy and permissions</h1>
+<small>Version 0.3.0 · Updated December 20, 2026</small>
+</header>
+<p class="note">Copyflow stores your clips in the Chrome profile you use. The extension sends no clips, browsing data or analytics to LKNZMZD or third parties. You can use it without an account.</p>
+<h2>What Copyflow saves</h2>
+<p>When you create, paste or save a selection, Copyflow keeps its text, optional title, source hostname or entry method, timestamps, copy count, pin status and template status. It also keeps your default copy format and history limit. Chrome manages site approvals and script registrations.</p>
+<p>The text itself can include personal information, correspondence, website content or a complete link. Source metadata contains only a hostname. The extension does not save the full page address as metadata. When you open capture settings from the toolbar, Copyflow briefly reads the active tab address to suggest a site.</p>
+<p>When you use a template, field entries are used to fill the text you copy. They are not written to the library unless you separately save that result. Copying sends text to your system clipboard, where your operating system or other clipboard tools may retain or sync it.</p>
+<h2>What triggers capture</h2>
+<p>Automatic capture starts off. If you enable it and grant access to a site, Copyflow listens for copy events on that site’s top-level pages. It saves the selected text, site hostname and time for search and reuse. The permission covers all paths and ports on the approved scheme and hostname. Other subdomains require separate approval.</p>
+<p>Automatic capture skips common editable fields. It cannot recognize all sensitive content displayed on a page. Avoid saving passwords, private keys, payment details or other sensitive material. Copyflow does not poll the system clipboard or read your browsing history database.</p>
+<h2>Use and sharing</h2>
+<p>Copyflow uses data only to save, organize, search, format and reuse text and to apply your settings. There is no advertising, sale, transfer to outside services, profiling, analytics, AI training or developer access to the clips. Copyflow follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
+<h2>Storage and retention</h2>
+<p>Copyflow encrypts the saved library in IndexedDB using AES-256-GCM. The browser stores a non-exportable key in the same profile. This is not a password lock. Anyone who can use that profile can open Copyflow. The browser manages its site permissions separately. Upgrading from 0.1.0 in the same installation converts the existing library when it is next opened or updated.</p>
+<p>By default Copyflow keeps up to 200 unpinned clips and removes older entries when the limit is exceeded. Pinned items and templates stay until you remove them. There is no server backup. Deletion removes records from the active library and does not guarantee forensic erasure.</p>
+<h2>Optional backup files</h2>
+<p>If you choose Export backup, Copyflow creates an encrypted file in your browser’s download location. The file includes clips, templates and their metadata. It excludes preferences, site permissions and the profile key. Copyflow uses the passphrase you enter to encrypt or open the file locally. It does not store the passphrase or offer a recovery service.</p>
+<p>You control where you keep and share the file. A synced downloads folder may copy it to other devices. Clearing the library or uninstalling Copyflow leaves exported files in place. Delete those files separately if you no longer want them. Restoring a backup adds items only after you confirm the preview.</p>
+<h2>Your controls</h2>
+<ul>
+<li>Inspect, edit, unpin or delete an item in the library.</li>
+<li>Use Settings to change the history limit or clear unpinned history. Delete pinned items and templates individually to empty the library.</li>
+<li>Remove a website under Automatic capture to stop saving new selections there. Refresh its tabs to unload the listener. Existing clips stay until you delete them.</li>
+</ul>
+<h2>Why Chrome asks for permissions</h2>
+<ul>
+<li><strong>Context menus</strong> add the command for saving selected text.</li>
+<li><strong>Active tab</strong> suggests the current site in capture settings after you open the toolbar popup.</li>
+<li><strong>Scripting and optional website access</strong> install the local copy listener only for the websites you enable. You can use manual saving without granting access to a site.</li>
+</ul>
+<h2>Questions</h2>
+<p>Use the developer contact on the LKNZMZD Copyflow listing in the Chrome Web Store. Please use made-up text when reporting issues.</p>
+</main>
+</body>
+</html>

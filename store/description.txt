@@ -1,0 +1,19 @@
+Copyflow keeps the text you want to use again in a searchable clipboard history on this device. Save a paragraph from a web page, pin a command you run often or turn a follow-up message into a fill-in template.
+
+Save text your way
+• Select text on a website, right-click and choose “Save selection to Copyflow”.
+• Paste text into the library or add a clip with your own title.
+• For a trusted site, you can turn on automatic capture in Settings. After you grant access and reload the site, Copyflow saves selected text when you copy it there.
+
+Find and reuse a clip
+• Search by title, words or source hostname. Filter text, links, code, email addresses and colors.
+• Pin favorites and keep repeated copies together in one entry.
+• Clean whitespace, change case, format JSON or remove common tracking parameters from a URL. Formatting applies when copying from Copyflow. The original stays in your library.
+• Add fields such as {{name}} and {{date}} to a template and fill them when you copy.
+
+Local storage and optional backups
+The library is encrypted locally with a key in the same profile. Anyone using that profile can open it. Copyflow has no account, cloud sync, advertising or analytics. The default limit is 200 unpinned clips. Pinned items and templates stay until you remove them. Export an encrypted file with a passphrase to move your clips to another profile. Review the counts before restoring. Existing items, settings and website approvals stay unchanged.
+
+Site capture is off by default. Copyflow stores the selected text, site hostname and time for search and reuse. It skips common editable fields, but sensitive information can still appear in ordinary page text. Only enable sites you trust.
+
+Copyflow works with text. It does not monitor the system clipboard or automatically collect copies from other apps. Some pages, embedded frames and custom copy buttons may require manual pasting.
