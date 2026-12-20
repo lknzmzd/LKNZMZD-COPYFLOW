@@ -1,12 +1,22 @@
 # LKNZMZD Copyflow
 
-Version 0.4.0 · Chrome Manifest V3 · Local-first text clipboard manager
+Version 0.5.0 · Chrome Manifest V3 · Local-first text clipboard manager
 
 Copyflow saves selected text and reusable snippets in the current Chrome profile. The toolbar popup and full library share the same data. The extension requires no account, remote service, API key or network connection.
 
+## Website and Cloudflare
+
+[Cloudflare setup guide](CLOUDFLARE.md) · [Website preview](docs/website.png) · [Cloudflare upload ZIP](packages/LKNZMZD-Copyflow-0.5.0-Cloudflare.zip)
+
+The website includes a searchable sample library, a versioned extension download, installation help, a privacy page and quick actions. It is prepared for `https://copyflow.lknzmzd.com`. It must be deployed before that address can open your installed extension.
+
+After deployment, select **Settings → Website buttons → Enable buttons** in Copyflow, approve the site and refresh its homepage. The buttons open the library, a blank clip, templates or settings. Copyflow checks the destination and current permission on every launch. The website has no direct access to private clips. Choose **Disable buttons** to disconnect.
+
+Use `npm run build:site` to generate `website/dist/` and the Cloudflare ZIP. The root `dist/` contains the extension. These are separate build targets.
+
 ## Install the Chrome build
 
-1. Download [LKNZMZD-Copyflow-0.4.0-Chrome.zip](packages/LKNZMZD-Copyflow-0.4.0-Chrome.zip) using **Download raw file** on GitHub. Extract it into a permanent folder and keep the files together.
+1. Download [LKNZMZD-Copyflow-0.5.0-Chrome.zip](packages/LKNZMZD-Copyflow-0.5.0-Chrome.zip) using **Download raw file** on GitHub. Extract it into a permanent folder and keep the files together.
 2. Open `chrome://extensions` in desktop Chrome 120 or newer.
 3. Turn on **Developer mode**, choose **Load unpacked** and select the extracted directory containing `manifest.json`.
 4. Pin Copyflow in the Extensions menu. Click the toolbar icon to open the popup. **Open library** displays the full workspace.
@@ -79,6 +89,7 @@ Use Node.js 24 and npm. The lockfile pins the dependencies. All runtime assets a
 npm ci
 npm test
 npm run build
+npm run build:site -- --verify-build --verify-site
 npx playwright install chromium
 npm run test:headless
 npm run test:chrome
@@ -102,6 +113,8 @@ npm run store:assets
 | `src/storage.ts` | Encrypted IndexedDB, Web Locks, migration and cross-view invalidation |
 | `src/worker.ts` and `src/capture.ts` | Menu, shortcut, selected-text capture and authorization checks |
 | `src/sites.ts` | Per-site permission and script registration |
+| `src/website.ts`, `src/launcher.ts`, `src/WebsiteSettings.tsx` | Exact website origin, launch routes and opt-in controls |
+| `website/src/`, `scripts/site.mjs`, `wrangler.jsonc` | Public site, packaging and Cloudflare configuration |
 | `src/main.tsx`, `src/components.tsx`, `src/forms.tsx` | Popup and full library |
 | `src/sample.ts` | Standalone preview examples |
 | `scripts/pack.mjs` | Packaging and icon generation |

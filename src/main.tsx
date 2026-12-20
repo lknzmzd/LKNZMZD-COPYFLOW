@@ -164,13 +164,15 @@ function App() {
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<string>('')
-  const [view, setView] = useState<View>('all')
+  const [view, setView] = useState<View>(params.has('templates') ? 'templates' : 'all')
   const [term, search] = useState('')
   const [order, sort] = useState<Order>('Newest first')
   const [grid, setGrid] = useState(false)
   const [drawer, setDrawer] = useState(false)
   const [open, show] = useState(false)
-  const [modal, setModal] = useState<Modal | null>(params.has('settings') ? { type: 'settings' } : null)
+  const [modal, setModal] = useState<Modal | null>(
+    params.has('settings') ? { type: 'settings' } : params.has('new') ? { type: 'editor' } : null
+  )
   const [choice, choose] = useState<{ id: string; mode: Format }>()
   const [toast, setToast] = useState('')
   const [copied, setCopied] = useState('')

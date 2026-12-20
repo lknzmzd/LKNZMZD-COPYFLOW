@@ -1,0 +1,41 @@
+<div class="wrap reading">
+<aside><strong>User guide</strong><a href="#install">Install or update</a><a href="#connect-buttons">Website buttons</a><a href="#capture">Capture text</a><a href="#combine">Combine clips</a><a href="#templates">Templates</a><a href="#backup">Backups</a><a href="#shortcuts">Shortcuts</a><a href="#troubleshooting">Troubleshooting</a></aside>
+<article>
+<div class="eyebrow"><span class="line"></span> Copyflow v[[version]]</div>
+<h1>Get started</h1>
+<p>Copyflow works offline in desktop Chrome 120 or newer. A fresh installation starts with an empty library. The homepage demo is separate.</p>
+<h2 id="install">Install or update</h2>
+<a class="button orange" href="[[download]]">[[Chrome]] Download for Chrome</a>
+<ol>
+<li>Extract <b>[[filename]]</b> into a permanent folder.</li>
+<li>Copy <code>chrome://extensions</code> into the Chrome address bar and press Enter. <button class="copyAddress textAction" data-copy="chrome://extensions">[[Copy]] Copy address</button></li>
+<li>Turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder containing <code>manifest.json</code>.</li>
+<li>Pin Copyflow from Chrome’s Extensions menu. Open the toolbar icon and choose <b>New clip</b>.</li>
+</ol>
+<p><b>Updating an unpacked installation?</b> Export a backup first. Close the popup and library, replace the contents of the same folder and click Reload on the Copyflow card in Chrome. Keep the same profile. Uninstalling can delete your data.</p>
+<details><summary>Verify the download</summary><p>SHA-256 of the extension ZIP</p><code class="digest">[[digest]]</code><button class="textAction" data-copy="[[digest]]">[[Copy]] Copy checksum</button></details>
+<h2 id="connect-buttons">Turn on website buttons</h2>
+<p>This optional connection works on <b>[[host]]</b> in the same Chrome profile as the extension.</p>
+<ol><li>Open Copyflow’s toolbar popup and select <b>Settings</b>.</li><li>Under <b>Website buttons</b>, click <b>Enable buttons</b>. Approve the site in Chrome.</li><li>Select <b>Open website</b> or refresh this page. Try the button below.</li></ol>
+<button class="button dark" data-copyflow-open="library">[[LayoutGrid]] Open library</button>
+<p>The website can open the library, a blank clip editor, templates or settings. It cannot access stored text, copy a clip or change your preferences. Choose <b>Disable buttons</b> in Settings to disconnect. Automatic capture is independent.</p>
+<h2 id="capture">Capture text</h2>
+<p>Select text on a website, right-click and choose <b>Save selection to Copyflow</b>. Or paste into the library while the search field is unfocused.</p>
+<p>For a trusted site, choose <b>Settings → Automatic capture</b>, check the hostname, enable access and reload the site. Copyflow saves selected text on the approved scheme and hostname, including all paths and ports. It skips common editable fields. Avoid sensitive information. Remove the site to stop capture.</p>
+<button class="textAction" data-copyflow-open="new">[[SquarePen]] Open a blank clip</button>
+<h2 id="combine">Combine clips</h2>
+<p>Save two or more clips. Press <kbd>M</kbd> outside a text field or choose <b>Combine</b>. Select clips across searches, choose Review selection in the popup, reorder them and choose a separator. Try Tab for spreadsheet columns or Blank line for paragraphs.</p>
+<p>Check the preview. Use <b>Copy combined</b> for a one-time result or <b>Save as clip</b> to edit and keep it. A full history can still accept a pinned clip or template.</p>
+<h2 id="templates">Reuse a template</h2>
+<p>Save a message such as <code>Hello {{name}}, your order {{number}} is ready.</code> as a template. Choose Fill template and enter the values when copying. The original remains unchanged.</p>
+<button class="textAction" data-copyflow-open="templates">[[LayoutTemplate]] Open templates</button>
+<h2 id="backup">Protect your library</h2>
+<p>In the full library, choose <b>Settings → Encrypted backups → Export backup</b>. Use a unique passphrase of at least 12 characters. Store it separately. Copyflow cannot recover it.</p>
+<p>Choose <b>Restore backup</b> and select your .copyflow file to review duplicates and capacity before importing. Site access and settings stay in the original profile. Deleting a clip does not remove previously exported copies.</p>
+<button class="textAction" data-copyflow-open="settings">[[Settings2]] Open settings</button>
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<dl class="keys"><dt>Open popup</dt><dd>Alt + Shift + C</dd><dt>Open library</dt><dd>Alt + Shift + L</dd><dt>Find a clip</dt><dd>Ctrl / Cmd + K</dd><dt>New, edit or pin</dt><dd>N / E / P</dd><dt>Combine</dt><dd>M</dd><dt>Copy selection</dt><dd>Enter</dd><dt>Show all shortcuts</dt><dd>?</dd></dl>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>If the connection instructions keep opening, check your Chrome profile, extension version and website access. Refresh the page after enabling the buttons. Preview domains do not have launch access. The extension toolbar always works independently.</p>
+<p>If a keyboard shortcut conflicts, reassign it at <code>chrome://extensions/shortcuts</code>. For other issues, <a href="[[repo]]/issues">report a problem on GitHub</a> using fictional examples. Never include your clips, backup file or passphrase.</p>
+</article></div>

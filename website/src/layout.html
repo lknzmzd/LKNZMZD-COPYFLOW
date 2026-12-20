@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[title]]</title>
+<meta name="description" content="[[description]]">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/" aria-label="Copyflow home"><img src="/assets/logo.svg" width="46" height="46" alt=""><span>Copyflow<small>LKNZMZD</small></span></a>
+<nav id="menu" aria-label="Main"><a href="/#workspace">Quick actions</a><a href="/guide/">Guide</a><a href="/privacy/">Privacy</a><a href="[[repo]]">[[Github]] GitHub</a></nav>
+<button class="button dark openTop" data-copyflow-open="library">[[LayoutGrid]] Open library</button>
+<button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="menu">[[Menu]]</button>
+</header>
+<main id="main">[[main]]</main>
+<footer><div class="wrap foot"><a class="brand" href="/"><img src="/assets/logo.svg" width="36" height="36" alt="">Copyflow</a><small>By LKNZMZD · v[[version]]</small><a href="/guide/">Guide</a><a href="/privacy/">Privacy</a><a href="[[repo]]/issues">Support</a><a href="[[repo]]/blob/main/CHANGELOG.md">Changelog</a></div></footer>
+<dialog id="connect" aria-labelledby="connectTitle">
+<form method="dialog"><button class="dismiss" aria-label="Close setup">[[X]]</button></form>
+<div class="largeIcon">[[Cable]]</div>
+<h2 id="connectTitle">Connect Copyflow</h2>
+<p id="setupIntro">Enable the website buttons once in your Chrome profile.</p>
+<ol>
+<li>Install Copyflow v[[version]] or newer in desktop Chrome.</li>
+<li>Open the extension and go to <b>Settings</b>. Under <b>Website buttons</b>, choose <b>Enable buttons</b> and approve access.</li>
+<li>Refresh this page and try your button again.</li>
+</ol>
+<p>This only opens screens in the extension. Your clips stay in Chrome.</p>
+<div class="actions"><a class="button orange" href="/guide/#install">Installation guide</a><button type="button" class="button light" id="refresh">[[RefreshCw]] Refresh</button></div>
+</dialog>
+<dialog id="manual" aria-label="Copy manually"><form method="dialog"><button class="dismiss" aria-label="Close">[[X]]</button><h2>Copy manually</h2><p>Press Ctrl+C or Cmd+C to copy this text.</p><textarea id="manualText" readonly rows="4" aria-label="Text to copy"></textarea><button class="button dark">Done</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Copyflow data handling
 
-Version 0.4.0. See the [complete policy](public/privacy.html) bundled with the extension. Publish the same text at the public policy URL used in the dashboard.
+Version 0.5.0. See the [complete policy](public/privacy.html) bundled with the extension. Publish the same text at the public policy URL used in the dashboard.
 
 ## Stored locally
 
@@ -16,10 +16,16 @@ The Combine clips tool keeps your selection, ordering and custom separator in th
 | --- | --- |
 | contextMenus | Offer a command to save selected text |
 | activeTab | Suggest the current site in the popup's capture settings after the user opens the extension |
-| scripting | Register and remove the packaged copy listener for approved sites |
-| Optional HTTP and HTTPS host access | Request a single host and scheme when the user explicitly enables automatic capture |
+| scripting | Register or remove the capture listener and the optional website button listener separately |
+| Optional HTTP and HTTPS host access | Request a single host and scheme when the user enables capture or website buttons |
 
 The extension does not register capture scripts at installation. The copy listener ignores synthetic events, common editable fields and selections outside the focused page. The worker checks sender identity, frame, registration and host access before saving automatic selections. Incognito mode is disabled.
+
+## Website access
+
+Website buttons are off by default. When enabled, the launcher recognizes trusted button clicks at the homepage and guide on https://copyflow.lknzmzd.com. The worker checks the top-level sender, the exact origin, path, launcher registration, current grant and requested screen. It opens only one of four fixed extension routes. The page receives no library content. Enabling this feature does not register capture. If both features use the same site, disabling one keeps the host permission until the other is disabled.
+
+Visiting the site and downloading files cause standard hosting requests to Cloudflare. The demo uses sample data in memory and loads its assets locally. There are no tracking scripts.
 
 ## What to avoid
 

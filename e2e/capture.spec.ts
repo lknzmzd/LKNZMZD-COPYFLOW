@@ -53,7 +53,7 @@ test('bundled worker processes a menu selection, validates origins and respects 
       permissions: { onRemoved: hook('removed'), contains: async () => fixture.grant },
       scripting: {
         getRegisteredContentScripts: async () =>
-          fixture.registered ? [{ matches: ['https://allowed.example/*'] }] : [],
+          fixture.registered ? [{ js: ['capture.js'], matches: ['https://allowed.example/*'] }] : [],
       },
       action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async () => {} },
     })

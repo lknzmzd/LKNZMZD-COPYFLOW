@@ -1,0 +1,61 @@
+<section class="hero">
+  <div class="art" aria-hidden="true">[[wave]]</div>
+  <div class="wrap split">
+    <div class="intro">
+      <div class="eyebrow"><span class="line"></span> Clipboard manager for Chrome</div>
+      <h1>Copy once.<br><em>Paste smarter.</em></h1>
+      <p>Keep useful text, links and code close at hand. Find a clip, combine a few, or turn a message into a reusable template.</p>
+      <div class="actions">
+        <a class="button orange" href="[[download]]">[[Chrome]] Download for Chrome</a>
+        <a class="button light" href="/guide/#install">[[BookOpen]] How to install</a>
+      </div>
+      <div class="meta">[[ShieldCheck]] Local storage <i></i> No account <i></i> v[[version]] · ZIP</div>
+    </div>
+    <div class="sample" id="demo" aria-label="Interactive sample library">
+      <div class="sampleTop"><span><img src="/assets/logo.svg" alt="" width="31" height="31">Copyflow</span><small>Interactive demo</small></div>
+      <label class="search">[[Search]]<input type="search" autocomplete="off" placeholder="Search sample clips" aria-label="Search sample clips"></label>
+      <div class="filter" role="group" aria-label="Sample views">
+        <button data-filter="all" aria-pressed="true">[[Layers]] All clips</button>
+        <button data-filter="pinned" aria-pressed="false">[[Pin]] Pinned</button>
+        <button data-filter="template" aria-pressed="false">[[LayoutTemplate]] Templates</button>
+      </div>
+      <div class="rows">[[samples]]<p id="empty" hidden>No matches. Try another word or view.</p></div>
+      <div class="hint">[[MousePointer2]] Try pinning or copying a sample clip.</div>
+    </div>
+  </div>
+</section>
+<section class="workspace" id="workspace">
+<div class="wrap">
+  <div class="lead">
+    <div><h2>Open in Copyflow</h2><p>Jump straight to a tool in your installed extension.</p></div>
+    <button class="textAction" id="setup">[[Cable]] Set up website buttons</button>
+  </div>
+  <div class="tools">
+    <button data-copyflow-open="library"><span>[[Layers]]</span><strong>Library</strong><small>Find a saved clip</small></button>
+    <button data-copyflow-open="new"><span>[[SquarePen]]</span><strong>New clip</strong><small>Save text or a link</small></button>
+    <button data-copyflow-open="templates"><span>[[LayoutTemplate]]</span><strong>Templates</strong><small>Reuse a message</small></button>
+    <button data-copyflow-open="settings"><span>[[Settings2]]</span><strong>Settings</strong><small>Manage sites and backups</small></button>
+  </div>
+</div>
+</section>
+<section class="walkthrough">
+<div class="wrap duo">
+  <div>
+    <div class="eyebrow"><span class="line"></span> Combine clips</div>
+    <h2>Write a reply from pieces you already saved.</h2>
+    <p>Pick a follow-up, a question and a signature. Arrange them, choose a separator and copy the whole message in one go.</p>
+    <p class="shortcut">Press <kbd>M</kbd> in Copyflow to get started.</p>
+    <a class="button light" href="/guide/#combine">Read the guide</a>
+  </div>
+  <a class="shot" href="/assets/combine.png" aria-label="View a full-size screenshot of Combine clips"><img src="/assets/combine.png" alt="Three saved clips combined into a follow-up email" width="1280" height="800" loading="lazy"></a>
+</div>
+</section>
+<section class="wrap faq">
+  <div><h2>Common questions</h2><a href="/guide/" class="textAction">[[BookOpen]] Full user guide</a></div>
+  <div>
+    <details><summary>Can this page read my clipboard?</summary><p>No. The demo uses sample clips. The website buttons can only open four screens inside Copyflow. You choose what to save or copy in the extension.</p></details>
+    <details><summary>How do I install the ZIP?</summary><p>Extract the ZIP into a permanent folder. In desktop Chrome, visit <code>chrome://extensions</code>, turn on Developer mode and choose Load unpacked. Select the folder that contains manifest.json. See the <a href="/guide/#install">installation guide</a>.</p></details>
+    <details><summary>Does Copyflow save every copy?</summary><p>No. You can paste text into the library or save a selection with the right-click menu. Automatic capture is optional and applies only to websites you approve.</p></details>
+    <details><summary>Can I move my clips to another computer?</summary><p>Yes. Export an encrypted backup in the library, then restore it with your passphrase in the other Chrome profile. The <a href="/guide/#backup">backup guide</a> explains what transfers.</p></details>
+  </div>
+</section>

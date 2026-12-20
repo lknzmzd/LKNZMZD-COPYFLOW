@@ -5,12 +5,12 @@ import { zipSync } from 'fflate'
 import sharp from 'sharp'
 
 mkdirSync('release', { recursive: true })
-for (const name of ['worker', 'capture']) {
+for (const name of ['worker', 'capture', 'launcher']) {
   await build({
     entryPoints: ['src/' + name + '.ts'],
     platform: 'browser',
     bundle: true,
-    format: name === 'capture' ? 'iife' : 'esm',
+    format: name === 'worker' ? 'esm' : 'iife',
     outfile: 'dist/' + name + '.js',
     target: 'chrome120',
     minify: false,

@@ -13,11 +13,11 @@
   ],
   [
     "scripting",
-    "Register the packaged capture.js listener on top-level pages only after the user enables a site. Unregister it when capture is disabled. The listener handles text selections on copy events and skips common editable controls."
+    "Register the packaged capture.js listener on top-level pages only after the user enables a site. Unregister it when capture is disabled. The listener handles text selections on copy events and skips common editable controls. A separate opt-in launcher script recognizes clicks on the Copyflow website to open one of four fixed extension screens. It has no clip access through its message interface."
   ],
   [
     "Optional host access · http://*/* and https://*/*",
-    "Users can choose any ordinary HTTP or HTTPS website for automatic capture. The two optional patterns let Copyflow request one scheme and exact hostname at a time. Access covers paths and ports on that host. No site is requested at installation. The manual library and right-click command work independently."
+    "Users can choose any ordinary HTTP or HTTPS website for automatic capture. The two optional patterns let Copyflow request one scheme and exact hostname at a time. Access covers paths and ports on that host. Website buttons request only https://copyflow.lknzmzd.com/* and are independent of automatic capture. No site is requested at installation. The manual library and right-click command work independently."
   ],
   [
     "Remote code · No",

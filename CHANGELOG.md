@@ -1,3 +1,12 @@
+# Copyflow 0.5.0
+
+December 20, 2026 · Chrome and Cloudflare packages
+
+- Add a responsive public website with an interactive sample library, installation help, versioned Chrome download, checksums and privacy documentation.
+- Add optional website buttons for the library, blank editor, templates and settings. Existing users keep their current storage and permission choices.
+- Check every launch against the approved site and current registration. Keep automatic capture separate from website navigation.
+- Include a Workers static asset configuration, a Cloudflare Pages upload ZIP, deployment instructions, automated site checks and a native browser integration test.
+
 # Copyflow 0.4.0
 
 December 20, 2026 · Chrome release candidate

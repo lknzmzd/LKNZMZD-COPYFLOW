@@ -23,7 +23,7 @@ ul{padding-left:22px}li{margin:9px 0}
 <header>
 <strong>LKNZMZD · Copyflow</strong>
 <h1>Privacy and permissions</h1>
-<small>Version 0.4.0 · Updated December 20, 2026</small>
+<small>Version 0.5.0 · Updated December 20, 2026</small>
 </header>
 <p class="note">Copyflow stores your clips in the Chrome profile you use. The extension sends no clips, browsing data or analytics to LKNZMZD or third parties. You can use it without an account.</p>
 <h2>What Copyflow saves</h2>
@@ -34,6 +34,9 @@ ul{padding-left:22px}li{margin:9px 0}
 <h2>What triggers capture</h2>
 <p>Automatic capture starts off. If you enable it and grant access to a site, Copyflow listens for copy events on that site’s top-level pages. It saves the selected text, site hostname and time for search and reuse. The permission covers all paths and ports on the approved scheme and hostname. Other subdomains require separate approval.</p>
 <p>Automatic capture skips common editable fields. It cannot recognize all sensitive content displayed on a page. Avoid saving passwords, private keys, payment details or other sensitive material. Copyflow does not poll the system clipboard or read your browsing history database.</p>
+<h2>Optional website buttons</h2>
+<p>If you enable Website buttons, Chrome gives Copyflow access to https://copyflow.lknzmzd.com. A separate local script listens for clicks on the homepage and guide. It can only open the library, a blank clip editor, templates or settings. The website cannot read or change your clips, trigger a copy or export, or enable automatic capture through these buttons. Disable them in Copyflow Settings at any time. Automatic capture has its own switch for each site.</p>
+<p>The public site is designed for Cloudflare hosting. Visiting it or downloading a file involves ordinary web requests, including the requested path, IP address and browser information. The website contains no analytics or advertising scripts. The demo uses fictional examples, holds changes in memory until you reload and writes to the clipboard only when you choose Copy.</p>
 <h2>Use and sharing</h2>
 <p>Copyflow uses data only to save, organize, search, format and reuse text and to apply your settings. There is no advertising, sale, transfer to outside services, profiling, analytics, AI training or developer access to the clips. Copyflow follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
 <h2>Storage and retention</h2>
@@ -52,10 +55,10 @@ ul{padding-left:22px}li{margin:9px 0}
 <ul>
 <li><strong>Context menus</strong> add the command for saving selected text.</li>
 <li><strong>Active tab</strong> suggests the current site in capture settings after you open the toolbar popup.</li>
-<li><strong>Scripting and optional website access</strong> install the local copy listener only for the websites you enable. You can use manual saving without granting access to a site.</li>
+<li><strong>Scripting and optional website access</strong> install the local copy listener on approved sites or the separate button listener on the Copyflow site if you opt in. You can use manual saving without granting access to a site.</li>
 </ul>
 <h2>Questions</h2>
-<p>Use the developer contact on the LKNZMZD Copyflow listing in the Chrome Web Store. Please use made-up text when reporting issues.</p>
+<p>For support, open an issue at github.com/lknzmzd/LKNZMZD-COPYFLOW/issues. Only share fictional examples. Issues are public.</p>
 </main>
 </body>
 </html>

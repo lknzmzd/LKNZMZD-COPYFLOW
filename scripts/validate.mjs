@@ -19,7 +19,7 @@ assert.equal(manifest.incognito, 'not_allowed')
 assert.match(manifest.content_security_policy.extension_pages, /connect-src 'none'/)
 for (const name of Object.keys(files)) {
   assert(
-    /^(?:assets\/index-[\w-]+\.(?:js|css)|manifest\.json|NOTICES\.txt|icon(?:16|32|48|128)\.png|(?:index|privacy)\.html|(?:worker|capture)\.js)$/.test(
+    /^(?:assets\/index-[\w-]+\.(?:js|css)|manifest\.json|NOTICES\.txt|icon(?:16|32|48|128)\.png|(?:index|privacy)\.html|(?:worker|capture|launcher)\.js)$/.test(
       name
     ),
     name
@@ -38,6 +38,7 @@ for (const name of [
   manifest.options_page,
   'privacy.html',
   'capture.js',
+  'launcher.js',
 ]) {
   assert(files[name.split('?')[0]], name)
 }

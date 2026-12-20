@@ -41,6 +41,7 @@ export async function mount(context: BrowserContext) {
         create: ({ url }: { url: string }) => window.open(url),
       },
       permissions: {
+        contains: async ({ origins }: { origins: string[] }) => grants.has(origins[0]),
         request: async ({ origins }: { origins: string[] }) => {
           grants.add(origins[0])
           return true

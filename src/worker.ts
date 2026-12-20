@@ -1,6 +1,6 @@
 import { upsert, maxLength } from './model'
 import { update } from './storage'
-import { allowedSite, registrations } from './sites'
+import { allowedSite, registrations, launchFromWebsite } from './sites'
 const menu = 'save-selection'
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() =>
@@ -47,6 +47,11 @@ chrome.runtime.onMessage.addListener((msg, sender, answer) => {
   )
     return
   const url = sender.url
+  if (msg?.type === 'website-open') {
+    if (Object.keys(msg).length !== 2 || !Object.hasOwn(msg, 'action')) return
+    launchFromWebsite(url, msg.action).then(answer, () => answer(false))
+    return true
+  }
   if (msg?.type === 'capture-allowed') {
     allowedSite(url).then(answer, () => answer(false))
     return true

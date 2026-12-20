@@ -12,9 +12,10 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { BackupDialog } from './BackupDialog'
+import { WebsiteSettings } from './WebsiteSettings'
 import { Dialog, IconButton, FormatSelect } from './components'
 import { extension } from './storage'
-import { activeSite, addSite, removeSite, registrations } from './sites'
+import { activeSite, addSite, removeSite, captureSites } from './sites'
 import {
   fields,
   fill,
@@ -210,7 +211,7 @@ function CaptureSites() {
     activeSite()
       .then((s) => setSite((prev) => prev || s))
       .catch(() => {})
-    registrations()
+    captureSites()
       .then(setList)
       .catch(() => setStatus('Could not read site permissions.'))
   }, [])
@@ -227,7 +228,7 @@ function CaptureSites() {
       setStatus(message(e))
     } finally {
       setBusy(false)
-      registrations()
+      captureSites()
         .then(setList)
         .catch(() => {})
     }
@@ -368,7 +369,10 @@ export function Settings({
       </div>
       <p>Pinned clips and templates don’t count toward the limit.</p>
       {extension ? (
-        <CaptureSites />
+        <>
+          <WebsiteSettings />
+          <CaptureSites />
+        </>
       ) : (
         <p className="demoNote">
           This standalone preview includes example clips. Install the extension to enable automatic

@@ -12,3 +12,6 @@ playwright-report/
 *.copyflow
 .vscode/
 .idea/
+
+website/dist/
+.wrangler/
