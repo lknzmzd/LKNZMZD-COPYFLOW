@@ -8,65 +8,66 @@ Use **Cloudflare Workers Builds** connected to GitHub. This is the recommended s
 |---|---|
 | Application type | Worker |
 | Worker name | `lknzmzd-copyflow` |
-| GitHub account | `lknzmzd` |
-| Repository | `LKNZMZD-COPYFLOW` |
+| Git account | `lknzmzd` |
+| Git repository | `LKNZMZD-COPYFLOW` |
 | Production branch | `main` |
-| Root directory | `/` (repository root) |
+| Root directory | Repository root (`/`) |
 | Build command | `npm run build:site` |
-| Deploy command | `npx wrangler deploy` |
+| Deploy command | `npx --yes wrangler@4 deploy` |
+| Preview command | Leave default, or use `npx --yes wrangler@4 preview` |
 | Node.js version | `24` |
-| Install dependencies | `npm ci` (automatic dependency installation enabled) |
+| Dependency installation | Automatic enabled; npm lockfile is present |
 | Build output directory | Leave blank; Wrangler reads `website/dist` from `wrangler.jsonc` |
-| Environment variables | `NODE_VERSION=24` only if Cloudflare does not detect `.node-version` |
-| Secrets / bindings | None |
+| Build environment variable | None required; set `NODE_VERSION=24` only if Cloudflare does not detect `.node-version` |
+| Runtime variables / secrets | None |
+| Storage bindings / databases | None |
 
-Do not set `dist` as the Worker output directory. The repository's root `dist/` is the Chrome extension package; the public website is generated into `website/dist/`.
+Do not set `dist` as the Worker output directory. The repository's root `dist/` is the Chrome extension package; the public website is generated into `website/dist/`. The Worker name must exactly match the `name` value in `wrangler.jsonc`.
 
 ## Domain to use
 
 **Production website:** `https://copyflow.lknzmzd.com`
 
-Add this as a **Custom Domain** on the Worker after its first successful deployment:
+Use this subdomain, not the apex `lknzmzd.com`, which remains your main LKNZMZD portal.
+
+After the first successful deployment:
 
 1. Open the Worker `lknzmzd-copyflow` in Cloudflare.
 2. Go to **Settings → Domains & Routes → Add → Custom Domain**.
 3. Enter `copyflow.lknzmzd.com`.
-4. Confirm the DNS change Cloudflare proposes and wait for its TLS certificate.
+4. Confirm the DNS record Cloudflare proposes and wait for the TLS certificate.
 5. Test `/`, `/guide/`, `/privacy/`, the Chrome ZIP download and the four extension launch buttons.
 
-Use the subdomain, not the apex `lknzmzd.com`, because the apex is already the LKNZMZD portal. Do not create a second Pages project for this hostname. Do not manually guess a CNAME target; Cloudflare supplies the correct DNS configuration when you add the custom domain.
+Cloudflare Custom Domains automatically create the required DNS record and certificate for the Worker. Do not manually guess a CNAME target. If Cloudflare reports that the hostname is already in use or has an existing CNAME, stop and inspect the existing service before changing anything.
 
-## GitHub connection
+## Connect GitHub
 
 1. Open [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages).
-2. Choose **Create application → Workers → Connect to Git** (the exact button wording may vary).
+2. Choose **Create application → Workers → Connect to Git** (wording may vary).
 3. Authorize the Cloudflare GitHub App for `lknzmzd/LKNZMZD-COPYFLOW`.
-4. Enter the values from the table. Keep automatic dependency installation enabled.
-5. Deploy and first test the assigned `workers.dev` address.
+4. Enter the table values. Keep automatic dependency installation enabled.
+5. Save and deploy. Test the assigned `workers.dev` preview first.
 6. Add the custom domain only after the preview works.
 
-If Cloudflare offers a separate build system selector, use the standard Node/npm build. The checked-in `wrangler.jsonc` already defines the static asset directory, HTML URL handling, 404 handling and compatibility date.
+If connecting an existing Worker, open **Settings → Builds → Connect**. Workers Builds stores the Git branch and build/deploy commands in Cloudflare; Wrangler stores the Worker runtime configuration and static assets in the repository.
 
-## After deployment: connect the extension
+## Connect the website buttons
 
-1. Install the matching Chrome ZIP from the website or repository.
+1. Install the matching Chrome ZIP and use the same Chrome profile for the extension and website.
 2. In Copyflow open **Settings → Website buttons → Enable buttons**.
 3. Approve the exact production origin `https://copyflow.lknzmzd.com`.
 4. Refresh the website and test Library, New clip, Templates and Settings.
-5. This permission is separate from automatic copy capture. You do not need an API token or extension ID.
 
-## Files and verification
+This permission is separate from automatic copy capture. No API token or extension ID is required.
 
-- Worker configuration: [`wrangler.jsonc`](wrangler.jsonc)
-- Build script: [`package.json`](package.json)
-- Full deployment and rollback guide: [`CLOUDFLARE.md`](CLOUDFLARE.md)
+## Verification
 
-From the repository root, verify with Node 24:
+Run from the repository root with Node 24:
 
 ```sh
 npm ci
 npm run build:site -- --verify-build --verify-site
-npx wrangler@4 deploy --dry-run
+npx --yes wrangler@4 deploy --dry-run
 ```
 
-A successful dry run validates the Worker configuration and static assets; it does not publish the site or change DNS. A production deploy happens only after you connect and deploy from your Cloudflare account.
+The dry run validates the Worker configuration and static assets. It does not publish the site or change DNS. A production deployment happens only after you connect and deploy from your Cloudflare account.

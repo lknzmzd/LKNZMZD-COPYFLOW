@@ -2,7 +2,7 @@
 
 Copyflow 0.5.0 ships with a static website, a sample clipboard, four extension launch buttons, a user guide and a privacy page. The recommended production hostname is **https://copyflow.lknzmzd.com**. The apex `lknzmzd.com` remains the main LKNZMZD portal. The GitHub push prepares the files; it does not create a Cloudflare project, publish to the Chrome Web Store or change DNS.
 
-**For the exact dashboard fields, use [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).**
+**For exact dashboard fields, use [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).**
 
 [Website preview](docs/website.png) · [Cloudflare upload ZIP](packages/LKNZMZD-Copyflow-0.5.0-Cloudflare.zip) · [Chrome extension ZIP](packages/LKNZMZD-Copyflow-0.5.0-Chrome.zip)
 
@@ -13,30 +13,31 @@ Use **Workers Builds** for automatic deployments after pushes to `main`. Do not 
 | Setting | Value |
 |---|---|
 | Repository | `lknzmzd/LKNZMZD-COPYFLOW` |
-| Worker name | `lknzmzd-copyflow` |
+| Worker name | `lknzmzd-copyflow` (must match `wrangler.jsonc`) |
 | Production branch | `main` |
 | Root directory | Repository root (`/`) |
 | Node.js | `24` |
-| Install command | `npm ci` (automatic dependency installation) |
+| Dependency installation | Automatic enabled |
 | Build command | `npm run build:site` |
-| Deploy command | `npx wrangler deploy` |
+| Deploy command | `npx --yes wrangler@4 deploy` |
+| Preview command | Default, or `npx --yes wrangler@4 preview` |
 | Static asset directory | `website/dist`, configured in `wrangler.jsonc` |
 | Build output directory | Leave blank; Wrangler handles the assets |
-| Environment variables | None required; set `NODE_VERSION=24` only if the version file is not detected |
-| Secrets, storage bindings, databases | None |
+| Build variables | None required; set `NODE_VERSION=24` only if the version file is not detected |
+| Runtime secrets, storage bindings, databases | None |
 
 **Important:** the root `dist/` directory is the unpacked Chrome extension. Do not configure it as the website output. The site build writes to `website/dist/`.
 
 ### Connect the existing GitHub repository
 
-1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Choose **Create application** and the GitHub import option for Workers.
+1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Choose **Create application → Workers → Connect to Git**.
 2. Authorize the Cloudflare GitHub app for `lknzmzd/LKNZMZD-COPYFLOW` and select the repository.
 3. Enter the settings above. Keep automatic dependency installation enabled.
 4. Save and deploy. Open the assigned `workers.dev` URL and test the sample library, guide navigation, privacy text and Chrome download. Extension launch buttons show setup instructions on preview domains.
-5. After the preview works, open the Worker’s **Settings → Domains & Routes → Add → Custom Domain**. Enter `copyflow.lknzmzd.com`. Review the DNS change Cloudflare proposes, confirm and wait for HTTPS to become active. If the hostname is already in use, check the existing service before changing any record.
-6. Run the production checks below. Later deployments of the website still require users to update their unpacked Chrome extension when its version changes.
+5. After the preview works, open the Worker’s **Settings → Domains & Routes → Add → Custom Domain**. Enter `copyflow.lknzmzd.com`. Confirm the DNS record Cloudflare proposes and wait for HTTPS to become active. If the hostname is already in use or has an existing CNAME, inspect the existing service before changing any record.
+6. Run the production checks below.
 
-An existing Worker can be connected through **Settings → Builds → Connect**. Deploy the static website output only.
+Cloudflare requires the dashboard Worker name to match the `name` in `wrangler.jsonc`. Workers Builds settings (Git connection, branch, build command and deploy command) are stored in Cloudflare. Worker runtime settings and static assets are stored in the repository.
 
 ## Manual alternative: Cloudflare Pages Direct Upload
 
@@ -45,13 +46,13 @@ Use this only if you prefer manual ZIP uploads rather than GitHub auto-deploymen
 1. Download **LKNZMZD-Copyflow-0.5.0-Cloudflare.zip** with GitHub’s raw download button. It contains `index.html` at the archive root and includes the separate Chrome ZIP in `downloads/`.
 2. In Workers & Pages, create a Pages project and choose the option for uploading prebuilt assets. Upload the Cloudflare ZIP and deploy.
 3. Open the assigned `pages.dev` address and check the preview features. Under **Custom domains**, add `copyflow.lknzmzd.com` and follow the DNS and certificate prompts. For external DNS, use the exact CNAME target Cloudflare supplies after adding the domain to Pages.
-4. Upload a fresh Cloudflare ZIP for each update. Pages Direct Upload projects require a new project if you later choose built-in Git integration.
+4. Upload a fresh Cloudflare ZIP for each update.
 
 ## Connect the website buttons
 
 1. Install the **Chrome** ZIP using the [extension instructions](README.md#install-the-chrome-build). Use the same Chrome profile for the website and extension. Keep the same installation folder when updating.
 2. In the extension popup, open **Settings → Website buttons → Enable buttons**. Approve access to the exact HTTPS host `https://copyflow.lknzmzd.com`. This registration is independent of automatic copy capture.
-3. Click **Open website** or refresh the production homepage. Try each quick action.
+3. Refresh the production homepage and try each quick action.
 
 | Website action | Expected result inside the extension |
 |---|---|
@@ -62,29 +63,29 @@ Use this only if you prefer manual ZIP uploads rather than GitHub auto-deploymen
 
 The launcher accepts trusted top-level button clicks on `/` and `/guide/` only. It passes a fixed screen name to the extension worker. The worker checks sender identity, frame, origin, path, active registration and current permission. It does not take arbitrary URLs, clip text or commands from the site. No extension ID or API token needs to be entered. A disconnected visitor sees setup instructions.
 
-To disconnect, choose **Disable buttons** in the extension and refresh the website. If you also enabled automatic capture for this host, remove it separately to release access. Existing saved clips stay in the local library.
+To disconnect, choose **Disable buttons** in the extension and refresh the website. If you also enabled automatic capture for this host, remove it separately. Existing saved clips stay in the local library.
 
 ## Production checks
 
-- Confirm HTTPS for the exact hostname and visit `/`, `/guide/` and `/privacy/`. Verify that an unknown path returns the branded 404 page and HTTP status 404.
-- Search, pin and copy a sample. Reload and verify that the demo resets. Use synthetic data for testing.
-- Download the extension from the website. Compare the SHA-256 digest with the guide and the [test report](TEST-REPORT.md). On Windows, run `Get-FileHash .\LKNZMZD-Copyflow-0.5.0-Chrome.zip -Algorithm SHA256` in PowerShell.
-- Confirm all four launches after opting in. Disable the buttons and retry from an open tab. Confirm that no extension screen opens and the setup instructions appear. Test Chrome’s real permission prompt for both approval and denial.
-- Check that the [response headers](website/src/_headers) are present. Leave automatic third-party script injection and analytics disabled. The site uses self-hosted assets and a restrictive content security policy.
-- Once the domain is live, verify the privacy page in a signed-out browser before using its URL in the Chrome Web Store dashboard.
+- Confirm HTTPS for the exact hostname and visit `/`, `/guide/` and `/privacy/`. Verify an unknown path returns the branded 404 page and HTTP status 404.
+- Search, pin and copy a sample. Reload and verify the demo resets. Use synthetic data for testing.
+- Download the extension from the website and compare its SHA-256 digest with [TEST-REPORT.md](TEST-REPORT.md).
+- Confirm all four launches after opting in. Disable the buttons and retry from an open tab. Confirm no extension screen opens and setup instructions appear. Test Chrome’s real permission prompt for both approval and denial.
+- Check that [response headers](website/src/_headers) are present. Keep third-party script injection and analytics disabled.
+- Verify the privacy page in a signed-out browser before using its URL in the Chrome Web Store dashboard.
 
 ## Update or roll back
 
 Website source lives in [website/src](website/src). The generator uses the versioned Chrome archive in `packages/` and checks that its privacy page matches the source. When changing the extension, bump its version, build the release, save the new Chrome ZIP under the expected package name, then rebuild and commit the Cloudflare ZIP too.
 
-Run these commands from the repository root with Node 24 to verify an existing release locally.
+Run these commands from the repository root with Node 24:
 
 ```sh
 npm ci
 npm test
 npm run build
 npm run build:site -- --verify-build --verify-site
-npx wrangler@4 deploy --dry-run
+npx --yes wrangler@4 deploy --dry-run
 npx playwright install chromium
 npm run test:headless
 npm run test:chrome
