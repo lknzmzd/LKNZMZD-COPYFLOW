@@ -1,51 +1,60 @@
 # Deploy Copyflow on Cloudflare
 
-Copyflow 0.5.0 ships with a static website, a sample clipboard, four extension launch buttons, a user guide and a privacy page. The proposed production hostname is **copyflow.lknzmzd.com**. This guide assumes you control that hostname. The GitHub push prepares the files. It does not create a Cloudflare project, publish to the Chrome Web Store or change DNS.
+Copyflow 0.5.0 ships with a static website, a sample clipboard, four extension launch buttons, a user guide and a privacy page. The recommended production hostname is **https://copyflow.lknzmzd.com**. The apex `lknzmzd.com` remains the main LKNZMZD portal. The GitHub push prepares the files; it does not create a Cloudflare project, publish to the Chrome Web Store or change DNS.
+
+**For the exact dashboard fields, use [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).**
 
 [Website preview](docs/website.png) · [Cloudflare upload ZIP](packages/LKNZMZD-Copyflow-0.5.0-Cloudflare.zip) · [Chrome extension ZIP](packages/LKNZMZD-Copyflow-0.5.0-Chrome.zip)
 
-## Choose a deployment method
+## Recommended: Workers Builds connected to GitHub
 
-Use **Workers Builds** to update the website automatically when you push to the existing GitHub repository. For a one-time drag-and-drop upload, use **Pages Direct Upload**. Use one method per hostname.
+Use **Workers Builds** for automatic deployments after pushes to `main`. Do not create a separate Pages project for the same hostname.
 
-| Setting | Workers Builds with GitHub |
-| --- | --- |
+| Setting | Value |
+|---|---|
 | Repository | `lknzmzd/LKNZMZD-COPYFLOW` |
 | Worker name | `lknzmzd-copyflow` |
 | Production branch | `main` |
-| Root directory | Repository root |
-| Node.js | 24, also specified in `.node-version` |
+| Root directory | Repository root (`/`) |
+| Node.js | `24` |
+| Install command | `npm ci` (automatic dependency installation) |
 | Build command | `npm run build:site` |
 | Deploy command | `npx wrangler deploy` |
-| Static assets | `website/dist`, configured in [wrangler.jsonc](wrangler.jsonc) |
-| App secrets, storage bindings, databases | None |
+| Static asset directory | `website/dist`, configured in `wrangler.jsonc` |
+| Build output directory | Leave blank; Wrangler handles the assets |
+| Environment variables | None required; set `NODE_VERSION=24` only if the version file is not detected |
+| Secrets, storage bindings, databases | None |
+
+**Important:** the root `dist/` directory is the unpacked Chrome extension. Do not configure it as the website output. The site build writes to `website/dist/`.
 
 ### Connect the existing GitHub repository
 
 1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Choose **Create application** and the GitHub import option for Workers.
-2. Authorize the Cloudflare GitHub app for the Copyflow repository and select it. Keep the Worker name identical to the name in the Wrangler file.
-3. Enter the build and deploy commands above. Keep automatic dependency installation enabled. Use `NODE_VERSION=24` if the build environment does not pick up the version file. The build needs the development dependencies in the lockfile.
-4. Save and deploy. Open the assigned workers.dev URL. Test the sample library, guide navigation, privacy text and Chrome download. The extension launch buttons show setup instructions on preview domains.
-5. For a Cloudflare-managed DNS zone, open the Worker’s **Settings → Domains & Routes → Add → Custom Domain**. Enter `copyflow.lknzmzd.com`. Review the DNS change, confirm and wait for HTTPS to become active. If the hostname is already in use, check the existing service before changing any record.
+2. Authorize the Cloudflare GitHub app for `lknzmzd/LKNZMZD-COPYFLOW` and select the repository.
+3. Enter the settings above. Keep automatic dependency installation enabled.
+4. Save and deploy. Open the assigned `workers.dev` URL and test the sample library, guide navigation, privacy text and Chrome download. Extension launch buttons show setup instructions on preview domains.
+5. After the preview works, open the Worker’s **Settings → Domains & Routes → Add → Custom Domain**. Enter `copyflow.lknzmzd.com`. Review the DNS change Cloudflare proposes, confirm and wait for HTTPS to become active. If the hostname is already in use, check the existing service before changing any record.
 6. Run the production checks below. Later deployments of the website still require users to update their unpacked Chrome extension when its version changes.
 
-An existing Worker can be connected through **Settings → Builds → Connect**. Only deploy the static output. The top-level `dist/` directory is the unpacked extension.
+An existing Worker can be connected through **Settings → Builds → Connect**. Deploy the static website output only.
 
-### Manual alternative for Cloudflare Pages
+## Manual alternative: Cloudflare Pages Direct Upload
+
+Use this only if you prefer manual ZIP uploads rather than GitHub auto-deployment. Do not use both Workers Builds and Pages for the same hostname.
 
 1. Download **LKNZMZD-Copyflow-0.5.0-Cloudflare.zip** with GitHub’s raw download button. It contains `index.html` at the archive root and includes the separate Chrome ZIP in `downloads/`.
-2. In Workers & Pages, create a Pages project and choose the option for uploading prebuilt assets. Drag the Cloudflare ZIP into the dashboard and deploy.
-3. Open the assigned pages.dev address. Check the same preview features as above. Under **Custom domains**, add `copyflow.lknzmzd.com` and follow the DNS and certificate prompts. For external DNS, use the exact CNAME target Cloudflare supplies after adding the domain to Pages.
+2. In Workers & Pages, create a Pages project and choose the option for uploading prebuilt assets. Upload the Cloudflare ZIP and deploy.
+3. Open the assigned `pages.dev` address and check the preview features. Under **Custom domains**, add `copyflow.lknzmzd.com` and follow the DNS and certificate prompts. For external DNS, use the exact CNAME target Cloudflare supplies after adding the domain to Pages.
 4. Upload a fresh Cloudflare ZIP for each update. Pages Direct Upload projects require a new project if you later choose built-in Git integration.
 
 ## Connect the website buttons
 
 1. Install the **Chrome** ZIP using the [extension instructions](README.md#install-the-chrome-build). Use the same Chrome profile for the website and extension. Keep the same installation folder when updating.
-2. In the extension popup, open **Settings → Website buttons → Enable buttons**. Approve access to the exact HTTPS host. This registration is independent of automatic copy capture.
+2. In the extension popup, open **Settings → Website buttons → Enable buttons**. Approve access to the exact HTTPS host `https://copyflow.lknzmzd.com`. This registration is independent of automatic copy capture.
 3. Click **Open website** or refresh the production homepage. Try each quick action.
 
 | Website action | Expected result inside the extension |
-| --- | --- |
+|---|---|
 | Library | The local library opens in a new tab |
 | New clip | A blank clip editor opens |
 | Templates | The Templates view opens |

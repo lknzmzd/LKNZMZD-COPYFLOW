@@ -6,9 +6,11 @@ Copyflow saves selected text and reusable snippets in the current Chrome profile
 
 ## Website and Cloudflare
 
-[Cloudflare setup guide](CLOUDFLARE.md) · [Website preview](docs/website.png) · [Cloudflare upload ZIP](packages/LKNZMZD-Copyflow-0.5.0-Cloudflare.zip)
+[Exact Cloudflare dashboard settings](CLOUDFLARE-SETUP.md) · [Full Cloudflare guide](CLOUDFLARE.md) · [Website preview](docs/website.png) · [Cloudflare upload ZIP](packages/LKNZMZD-Copyflow-0.5.0-Cloudflare.zip)
 
-The website includes a searchable sample library, a versioned extension download, installation help, a privacy page and quick actions. It is prepared for `https://copyflow.lknzmzd.com`. It must be deployed before that address can open your installed extension.
+Recommended production address: **https://copyflow.lknzmzd.com**. Keep `lknzmzd.com` for the main portal. Connect the existing repository `lknzmzd/LKNZMZD-COPYFLOW` using Workers Builds, with production branch `main`, Worker name `lknzmzd-copyflow`, build command `npm run build:site` and deploy command `npx wrangler deploy`.
+
+The website includes a searchable sample library, a versioned extension download, installation help, a privacy page and quick actions. It must be deployed before that address can open your installed extension.
 
 After deployment, select **Settings → Website buttons → Enable buttons** in Copyflow, approve the site and refresh its homepage. The buttons open the library, a blank clip, templates or settings. Copyflow checks the destination and current permission on every launch. The website has no direct access to private clips. Choose **Disable buttons** to disconnect.
 
@@ -121,4 +123,4 @@ npm run store:assets
 
 See [PRIVACY.md](PRIVACY.md) for data handling. See [TEST-REPORT.md](TEST-REPORT.md) for verification results and remaining browser checks. This is a pre-submission build. No Web Store submission or deployment is included.
 
-[Chrome installation guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Optional permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions) · [Script registration](https://developer.chrome.com/docs/extensions/reference/api/scripting)
+[Chrome installation guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Optional permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions) · [Script registration](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts)
