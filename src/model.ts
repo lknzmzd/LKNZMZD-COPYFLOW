@@ -3,6 +3,8 @@ export const kinds = ['text', 'link', 'code', 'email', 'color'] as const
 export type Kind = (typeof kinds)[number]
 export const formats = {
   raw: 'Original text',
+  uniqueLines: 'Remove duplicate lines',
+  sortLines: 'Sort lines A–Z',
   clean: 'Clean whitespace',
   single: 'Single line',
   lower: 'lowercase',
@@ -65,6 +67,10 @@ export function format(value: string, mode: Format): string {
   switch (mode) {
     case 'raw':
       return value
+    case 'uniqueLines':
+      return [...new Set(value.replace(/\r\n?/g, '\n').split('\n'))].join('\n')
+    case 'sortLines':
+      return value.replace(/\r\n?/g, '\n').split('\n').sort().join('\n')
     case 'single':
       return value.trim().replace(/\s+/g, ' ')
     case 'clean':
