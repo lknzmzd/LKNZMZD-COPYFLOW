@@ -41,6 +41,12 @@ describe('Copy transformations', () => {
     )
     expect(format('hello', 'url')).toBe('hello')
   })
+  it('removes exact duplicate lines and sorts without changing line content', () => {
+    expect(format('b\r\na\r\nb\r\n a', 'uniqueLines')).toBe('b\na\n a')
+    expect(format('b\na\nb', 'sortLines')).toBe('a\nb\nb')
+    expect(format('', 'uniqueLines')).toBe('')
+    expect(format('A\na\nA', 'uniqueLines')).toBe('A\na')
+  })
   it('supports case transformations', () => {
     expect(format('Ön söz', 'upper')).toBe('ÖN SÖZ')
     expect(format('hello-WORLD', 'title')).toBe('Hello-World')
