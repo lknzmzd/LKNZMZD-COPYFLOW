@@ -11,16 +11,16 @@ import { webOrigin, localDestination } from '../src/website.ts'
 const src = (path) => read('website/src/' + path, 'utf8')
 const version = JSON.parse(read('package.json', 'utf8')).version
 const filename = 'LKNZMZD-Copyflow-' + version + '-Chrome.zip'
-const zip = read('packages/' + filename)
+const zip = read('release/LKNZMZD-Copyflow-Chrome.zip')
 const pkg = unzipSync(zip)
 const digest = createHash('sha256').update(zip).digest('hex')
 const manifest = JSON.parse(Buffer.from(pkg['manifest.json']).toString())
 assert.equal(manifest.version, version)
 assert(pkg['launcher.js'] && Buffer.from(pkg['launcher.js']).toString().includes(webOrigin))
 assert(Buffer.from(pkg['privacy.html']).equals(read('public/privacy.html')))
-if (process.argv.includes('--verify-build'))
+if (process.argv.includes('--verify-snapshot'))
   assert(
-    zip.equals(read('release/LKNZMZD-Copyflow-Chrome.zip')),
+    zip.equals(read('packages/' + filename)),
     'Published package differs from the built Chrome ZIP'
   )
 
@@ -197,6 +197,13 @@ for (const [path, bytes] of Object.entries(files)) {
 mkdirSync('release', { recursive: true })
 const archive = 'release/LKNZMZD-Copyflow-' + version + '-Cloudflare.zip'
 writeFileSync(archive, zipSync(files, { level: 9, mtime: new Date(2000, 0, 1) }))
-if (process.argv.includes('--verify-site'))
+const archived = unzipSync(read(archive))
+assert.deepEqual(Object.keys(archived).sort(), Object.keys(files).sort())
+for (const [path, bytes] of Object.entries(files)) {
+  assert(Buffer.from(archived[path]).equals(bytes), 'Archive mismatch: ' + path)
+  assert(read('website/dist/' + path).equals(bytes), 'Site output mismatch: ' + path)
+}
+assert.equal(createHash('sha256').update(archived['downloads/' + filename]).digest('hex'), digest)
+if (process.argv.includes('--verify-snapshot'))
   assert(read(archive).equals(read(archive.replace('release/', 'packages/'))), 'Cloudflare ZIP is stale')
 console.log(archive, Object.keys(files).length, 'files verified. Chrome SHA-256', digest)

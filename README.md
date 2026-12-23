@@ -91,7 +91,7 @@ Use Node.js 24 and npm. The lockfile pins the dependencies. All runtime assets a
 npm ci
 npm test
 npm run build
-npm run build:site -- --verify-build --verify-site
+npm run build:site
 npx playwright install chromium
 npm run test:headless
 npm run test:chrome
@@ -124,3 +124,6 @@ npm run store:assets
 See [PRIVACY.md](PRIVACY.md) for data handling. See [TEST-REPORT.md](TEST-REPORT.md) for verification results and remaining browser checks. This is a pre-submission build. No Web Store submission or deployment is included.
 
 [Chrome installation guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Optional permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions) · [Script registration](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts)
+
+
+The site build always rebuilds the extension from the current checkout. Checked-in ZIPs are historical snapshots; the live download is generated from source. To compare against a committed snapshot explicitly, run `npm run build:site -- --verify-snapshot`.

@@ -53,7 +53,7 @@ test('setup help, mobile menus, guide, download and policy are usable without an
   await page.getByRole('link', { name: 'Download for Chrome' }).click()
   const download = await started
   expect(download.suggestedFilename()).toBe(filename)
-  expect(readFileSync(await download.path()).equals(readFileSync('packages/' + filename))).toBe(true)
+  expect(readFileSync(await download.path()).equals(readFileSync('release/LKNZMZD-Copyflow-Chrome.zip'))).toBe(true)
   await page.getByRole('button', { name: 'Navigation' }).click()
   await page.getByRole('navigation').getByText('Privacy').click()
   await expect(page.getByRole('heading', { name: 'Optional website buttons' })).toBeVisible()

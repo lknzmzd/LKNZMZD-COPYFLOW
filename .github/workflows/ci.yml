@@ -13,8 +13,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
-      - run: npm run build:site -- --verify-build --verify-site
+      - run: npm run build:site
       - run: npx --yes wrangler@4 deploy --dry-run
         env:
           WRANGLER_SEND_METRICS: "false"

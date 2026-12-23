@@ -66,8 +66,11 @@ Run from the repository root with Node 24:
 
 ```sh
 npm ci
-npm run build:site -- --verify-build --verify-site
+npm run build:site
 npx --yes wrangler@4 deploy --dry-run
 ```
 
 The dry run validates the Worker configuration and static assets. It does not publish the site or change DNS. A production deployment happens only after you connect and deploy from your Cloudflare account.
+
+
+The site build always rebuilds the extension from the current checkout. Checked-in ZIPs are historical snapshots; the live download is generated from source. To compare against a committed snapshot explicitly, run `npm run build:site -- --verify-snapshot`.

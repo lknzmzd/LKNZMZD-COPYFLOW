@@ -76,7 +76,7 @@ To disconnect, choose **Disable buttons** in the extension and refresh the websi
 
 ## Update or roll back
 
-Website source lives in [website/src](website/src). The generator uses the versioned Chrome archive in `packages/` and checks that its privacy page matches the source. When changing the extension, bump its version, build the release, save the new Chrome ZIP under the expected package name, then rebuild and commit the Cloudflare ZIP too.
+Website source lives in [website/src](website/src). The generator builds the Chrome archive from the current source and verifies its privacy page, checksum and website archive. Checked-in packages are historical snapshots; use the live website for the current build.
 
 Run these commands from the repository root with Node 24:
 
@@ -84,14 +84,14 @@ Run these commands from the repository root with Node 24:
 npm ci
 npm test
 npm run build
-npm run build:site -- --verify-build --verify-site
+npm run build:site
 npx --yes wrangler@4 deploy --dry-run
 npx playwright install chromium
 npm run test:headless
 npm run test:chrome
 ```
 
-For website-only edits, run `npm run build:site` and replace the matching Cloudflare ZIP in `packages/` with the regenerated file from `release/` before verification. To undo a website rollout, use a previous successful deployment or revert the website change in Git and redeploy. Keep the previous Chrome ZIP available. A website rollback does not downgrade installed extensions.
+For website-only edits, run `npm run build:site`; both archives are generated automatically. To undo a website rollout, use a previous successful deployment or revert the website change in Git and redeploy. Keep the previous Chrome ZIP available. A website rollback does not downgrade installed extensions.
 
 **Changing the domain** requires updating the exact origin in [src/website.ts](src/website.ts), the privacy and store text, tests and deployment notes. Rebuild and redistribute both packages. Disconnect the old host before changing domains. Avoid wildcards for shared preview domains.
 
@@ -101,3 +101,6 @@ For website-only edits, run `npm run build:site` and replace the matching Cloudf
 - [Static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/) and [Workers custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 - [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) and [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
 - [Chrome optional permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions) and [dynamic content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts)
+
+
+The site build always rebuilds the extension from the current checkout. Checked-in ZIPs are historical snapshots; the live download is generated from source. To compare against a committed snapshot explicitly, run `npm run build:site -- --verify-snapshot`.
